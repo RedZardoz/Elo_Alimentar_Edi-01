@@ -957,6 +957,280 @@
   }
 }
 
+/* Botão Modo Leitura (acessibilidade para fontes maiores sem perda de visão global) */
+.elo-tool-btn.elo-btn-read {
+  background: rgba(245, 196, 105, 0.16);
+  border-color: rgba(245, 196, 105, 0.45);
+  color: #fde68a;
+  font-weight: 700;
+}
+
+.elo-tool-btn.elo-btn-read:hover {
+  background: rgba(245, 196, 105, 0.28);
+  border-color: #f5c469;
+}
+
+/* Overlay de Leitura Reflowed */
+.elo-read-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  display: flex;
+  flex-direction: column;
+  background: #faf7f0;
+  color: #161b18;
+  font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --elo-read-size: 24px;
+}
+
+.elo-read-overlay.is-dark {
+  background: #171514;
+  color: #f3efe6;
+}
+
+.elo-read-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: max(10px, env(safe-area-inset-top, 10px)) 16px 10px;
+  background: #0e3b28;
+  color: #fff;
+  border-bottom: 2px solid #c88d2a;
+  flex-shrink: 0;
+}
+
+.elo-read-meta {
+  font-size: 14px;
+  font-weight: 700;
+  color: #f5c469;
+  min-width: 0;
+}
+
+.elo-read-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.elo-read-ctrl-btn {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.elo-read-ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.elo-read-ctrl-btn.is-active {
+  background: #c88d2a;
+  border-color: #f5c469;
+  color: #fff;
+}
+
+.elo-read-voice-sel {
+  height: 36px;
+  max-width: 195px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(15, 36, 26, 0.92);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.elo-read-size-lbl {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fef3c7;
+  min-width: 44px;
+  text-align: center;
+}
+
+.elo-read-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 24px 18px 40px;
+}
+
+.elo-read-article {
+  max-width: 740px;
+  margin: 0 auto;
+  font-size: var(--elo-read-size);
+  line-height: 1.62;
+}
+
+.elo-read-page-sep {
+  display: inline-block;
+  margin: 6px 0 16px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(14, 59, 40, 0.1);
+  color: #0e3b28;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.elo-read-overlay.is-dark .elo-read-page-sep {
+  background: rgba(245, 196, 105, 0.16);
+  color: #f5c469;
+}
+
+.elo-read-block {
+  margin: 0 0 18px;
+  overflow-wrap: break-word;
+}
+
+.elo-read-block.is-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.38em;
+  font-weight: 800;
+  line-height: 1.22;
+  color: #0e3b28;
+  margin: 12px 0 14px;
+}
+
+.elo-read-overlay.is-dark .elo-read-block.is-heading {
+  color: #f5c469;
+}
+
+.elo-read-block.is-kicker {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.62em;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: #9e6b1e;
+  margin: 14px 0 6px;
+}
+
+.elo-read-overlay.is-dark .elo-read-block.is-kicker {
+  color: #f5c469;
+}
+
+.elo-read-block p {
+  margin: 0 0 0.7em;
+}
+
+.elo-read-block p:last-child {
+  margin-bottom: 0;
+}
+
+.elo-read-figure {
+  margin: 16px 0 22px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #dfd5c3;
+  text-align: center;
+}
+
+.elo-read-overlay.is-dark .elo-read-figure {
+  background: #24211e;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.elo-read-figure img {
+  max-width: 100%;
+  max-height: 460px;
+  border-radius: 8px;
+  object-fit: contain;
+  display: inline-block;
+}
+
+.elo-read-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 8px 12px 0;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid #0e3b28;
+  background: #0e3b28;
+  color: #fff;
+  font-size: 0.78em;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.elo-read-overlay.is-dark .elo-read-link-btn {
+  background: #c88d2a;
+  border-color: #f5c469;
+}
+
+.elo-read-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px max(12px, env(safe-area-inset-bottom, 12px));
+  background: rgba(14, 59, 40, 0.06);
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  flex-shrink: 0;
+}
+
+.elo-read-overlay.is-dark .elo-read-footer {
+  background: #201d1a;
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+.elo-read-nav-btn {
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid #0e3b28;
+  background: #0e3b28;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.elo-read-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.elo-read-overlay.is-dark .elo-read-nav-btn {
+  background: #c88d2a;
+  border-color: #f5c469;
+}
+
+@media (max-width: 560px) {
+  .elo-read-bar {
+    padding: max(8px, env(safe-area-inset-top, 8px)) 10px 8px;
+  }
+  .elo-read-ctrl-btn {
+    height: 34px;
+    padding: 0 9px;
+    font-size: 13px;
+  }
+  .elo-read-nav-btn {
+    padding: 0 11px;
+    font-size: 13.5px;
+  }
+}
+
   </style>
   <script>document.documentElement.className += " elo-js-active";</script>
 </head>
@@ -1396,7 +1670,9 @@
     zoomPill.appendChild(lblZoom);
     zoomPill.appendChild(btnZoomIn);
 
-    var btnViewMode = mkBtn(svgIcon('book') + '<span class="elo-btn-text">2 Páginas</span>', 'Alternar Folha Dupla / Página Única');
+      var btnViewMode = mkBtn(svgIcon('book') + '<span class="elo-btn-text">2 Páginas</span>', 'Alternar Folha Dupla / Página Única');
+    var btnReadMode = mkBtn('<span style="font-family:Georgia,serif;font-weight:800;font-size:14px;">Aa</span><span class="elo-btn-text">Leitura</span>', 'Modo Leitura em Fonte Grande (sem zoom lateral)');
+    btnReadMode.classList.add('elo-btn-read');
     var btnSound = mkBtn(svgIcon(state.soundEnabled ? 'soundOn' : 'soundOff'), 'Som ao virar página');
     if (state.soundEnabled) btnSound.classList.add('active');
     var btnFull = mkBtn(svgIcon('full'), 'Tela cheia');
@@ -1418,6 +1694,7 @@
 
     if (settings.showToc !== false) toolbar.appendChild(btnToc);
     toolbar.appendChild(btnThumbs);
+    toolbar.appendChild(btnReadMode);
     toolbar.appendChild(zoomPill);
     toolbar.appendChild(btnViewMode);
     toolbar.appendChild(btnSound);
@@ -2287,6 +2564,7 @@
         lastTrackedPage = state.currentPage;
         sendAnalyticsEvent('page', state.currentPage + 1);
       }
+      if (readOverlayEl) refreshReadOverlay();
     }
 
     var thumbObserver = null;
@@ -2443,6 +2721,457 @@
       fitBookToViewport();
     });
 
+    // ================= MODO LEITURA ACESSÍVEL (FONTE GRANDE REFLOWED + VOZ) =================
+    var readOverlayEl = null;
+    var readFontPx = (function () {
+      try {
+        var v = parseInt(global.localStorage && global.localStorage.getItem('elo_read_font_px'), 10);
+        if (v >= 18 && v <= 36) return v;
+      } catch (e) {}
+      return 24;
+    })();
+    var readDarkTheme = (function () {
+      try {
+        return global.localStorage && global.localStorage.getItem('elo_read_theme') === 'dark';
+      } catch (e) { return false; }
+    })();
+
+    var speechRunId = 0;
+    var preferredVoiceUri = (function () {
+      try { return (global.localStorage && global.localStorage.getItem('elo_read_voice_uri')) || ''; } catch (e) { return ''; }
+    })();
+
+    function scorePtVoice(v) {
+      var lang = String((v && v.lang) || '').toLowerCase();
+      if (lang.indexOf('pt') !== 0) return -1;
+      var name = String((v && v.name) || '').toLowerCase();
+      var score = (lang === 'pt-br' || lang === 'pt_br') ? 30 : 10;
+      if (name.indexOf('natural') >= 0) score += 100;
+      if (name.indexOf('online') >= 0) score += 60;
+      if (name.indexOf('francisca') >= 0 || name.indexOf('thalita') >= 0) score += 25;
+      if (name.indexOf('antonio') >= 0 || name.indexOf('antônio') >= 0) score += 20;
+      if (name.indexOf('google') >= 0) score += 65;
+      if (name.indexOf('enhanced') >= 0 || name.indexOf('premium') >= 0 || name.indexOf('siri') >= 0) score += 55;
+      if (name.indexOf('luciana') >= 0 || name.indexOf('felipe') >= 0) score += 35;
+      return score;
+    }
+
+    function getRankedPtVoices() {
+      if (!global.speechSynthesis || typeof global.speechSynthesis.getVoices !== 'function') return [];
+      var all = global.speechSynthesis.getVoices() || [];
+      return all.filter(function (v) { return scorePtVoice(v) >= 0; })
+        .sort(function (a, b) { return scorePtVoice(b) - scorePtVoice(a); });
+    }
+
+    function getActivePtVoice() {
+      var list = getRankedPtVoices();
+      if (!list.length) return null;
+      if (preferredVoiceUri) {
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].voiceURI === preferredVoiceUri) return list[i];
+        }
+      }
+      return list[0];
+    }
+
+    function cleanSpeechText(s) {
+      return String(s || '')
+        .replace(/[•·▸→▶]/g, ', ')
+        .replace(/kg\/hab/gi, 'quilos por habitante')
+        .replace(/t\/ha/gi, 'toneladas por hectare')
+        .replace(/kg\/ha\/ano/gi, 'quilos por hectare ao ano')
+        .replace(/US\$/gi, 'dólares ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function splitSpeechChunks(blocks) {
+      var chunks = [];
+      blocks.forEach(function (raw) {
+        var txt = cleanSpeechText(raw);
+        if (!txt) return;
+        // Divide em frases para evitar cortes do Chrome em textos longos e dar pausas naturais
+        var parts = txt.replace(/([.!?;:])\s+/g, '$1\n').split('\n');
+        parts.forEach(function (part) {
+          part = part.trim();
+          if (!part) return;
+          while (part.length > 210) {
+            var cut = part.lastIndexOf(',', 200);
+            if (cut < 60) cut = part.lastIndexOf(' ', 200);
+            if (cut < 40) cut = 200;
+            chunks.push(part.slice(0, cut).trim());
+            part = part.slice(cut).replace(/^[,;\s]+/, '').trim();
+          }
+          if (part) chunks.push(part);
+        });
+      });
+      return chunks;
+    }
+
+    function stopSpeech() {
+      speechRunId++;
+      try {
+        if (global.speechSynthesis) global.speechSynthesis.cancel();
+      } catch (e) {}
+      if (readOverlayEl) {
+        var sb = readOverlayEl.querySelector('.elo-read-speak-btn');
+        if (sb) {
+          sb.classList.remove('is-active');
+          sb.textContent = '🔊 Ouvir';
+        }
+      }
+    }
+
+    function getVisiblePageIndices() {
+      if (state.singleMode) {
+        return [clamp(state.currentPage, 0, pages.length - 1)];
+      }
+      if (state.currentSheet <= 0) return [0];
+      var leftIdx = state.currentSheet * 2 - 1;
+      var rightIdx = state.currentSheet * 2;
+      var out = [];
+      if (leftIdx >= 0 && leftIdx < pages.length) out.push(leftIdx);
+      if (rightIdx >= 0 && rightIdx < pages.length) out.push(rightIdx);
+      return out.length ? out : [0];
+    }
+
+    function sanitizeReadableHtml(rawHtml) {
+      var tmp = document.createElement('div');
+      tmp.innerHTML = rawHtml || '';
+      var all = tmp.querySelectorAll('*');
+      for (var i = 0; i < all.length; i++) {
+        var st = all[i].style;
+        if (st) {
+          // Promove subtitulos internos coloridos/grandes em destaque sem travar font-size fixo
+          var fSize = parseFloat(st.fontSize || '0');
+          if (fSize >= 21 && (st.fontWeight === '700' || st.fontWeight === '800' || st.fontWeight === 'bold')) {
+            all[i].style.fontSize = '1.16em';
+          } else {
+            st.fontSize = '';
+          }
+          st.margin = '';
+          st.lineHeight = '';
+          if (all[i].tagName === 'SPAN' && st.color && /rgb\(255,\s*255,\s*255\)|#fff/i.test(st.color)) {
+            st.color = '';
+          }
+        }
+      }
+      return tmp.innerHTML;
+    }
+
+    function orderPageElementsNaturally(pg) {
+      var midX = pageW / 2;
+      var items = (pg.elements || []).filter(function (el) {
+        if (!el || el.type === 'shape') return false;
+        if ((el.y || 0) <= 58 || (el.y || 0) >= 1245) return false;
+        if (el.type === 'text') {
+          var tmp = document.createElement('div');
+          tmp.innerHTML = el.html || '';
+          var t = (tmp.textContent || '').replace(/\s+/g, ' ').trim();
+          if (!t || /^PÁG\.?$/i.test(t) || /^\d{1,2}$/.test(t)) return false;
+        }
+        return true;
+      });
+
+      items.sort(function (a, b) {
+        var ay = a.y || 0;
+        var by = b.y || 0;
+        if (Math.abs(ay - by) > 12) return ay - by;
+        return (a.x || 0) - (b.x || 0);
+      });
+
+      // Agrupa blocos sequencialmente: faixas largas/KPIs na ordem horizontal, mas colunas paralelas (esq inteira -> dir inteira)
+      var ordered = [];
+      var i = 0;
+      while (i < items.length) {
+        var cur = items[i];
+        var isFull = (cur.w || 0) >= pageW * 0.54;
+        var isSmallCard = (cur.w || 0) <= pageW * 0.34 && (cur.h || 0) <= 220;
+        if (isFull || isSmallCard) {
+          ordered.push(cur);
+          i++;
+          continue;
+        }
+        // Coleta sequência contígua de blocos médios (2 colunas) até o próximo bloco largo
+        var colLeft = [];
+        var colRight = [];
+        while (i < items.length) {
+          var it = items[i];
+          if ((it.w || 0) >= pageW * 0.54) break;
+          // Se houver card curto horizontal junto de outro no mesmo Y, deixa esquerda->direita
+          var cx = (it.x || 0) + (it.w || 0) / 2;
+          if (cx < midX) colLeft.push(it);
+          else colRight.push(it);
+          i++;
+        }
+        colLeft.sort(function (a, b) { return (a.y || 0) - (b.y || 0); });
+        colRight.sort(function (a, b) { return (a.y || 0) - (b.y || 0); });
+        ordered = ordered.concat(colLeft, colRight);
+      }
+      return ordered;
+    }
+
+    function refreshReadOverlay() {
+      if (!readOverlayEl) return;
+      stopSpeech();
+      var indices = getVisiblePageIndices();
+      var metaEl = readOverlayEl.querySelector('.elo-read-meta');
+      var articleEl = readOverlayEl.querySelector('.elo-read-article');
+      var sizeLbl = readOverlayEl.querySelector('.elo-read-size-lbl');
+      var btnPrevR = readOverlayEl.querySelector('.elo-read-prev');
+      var btnNextR = readOverlayEl.querySelector('.elo-read-next');
+      var footerInd = readOverlayEl.querySelector('.elo-read-footer-ind');
+
+      readOverlayEl.style.setProperty('--elo-read-size', readFontPx + 'px');
+      readOverlayEl.classList.toggle('is-dark', readDarkTheme);
+      if (sizeLbl) sizeLbl.textContent = readFontPx + ' px';
+
+      var firstNum = indices[0] + 1;
+      var lastNum = indices[indices.length - 1] + 1;
+      var spanLabel = indices.length > 1
+        ? ('Páginas ' + firstNum + '–' + lastNum + ' de ' + pages.length)
+        : ('Página ' + firstNum + ' de ' + pages.length);
+      if (metaEl) metaEl.textContent = (data.title || 'Revista') + ' • ' + spanLabel;
+      if (footerInd) footerInd.textContent = spanLabel;
+
+      if (btnPrevR) btnPrevR.disabled = state.singleMode ? (state.currentPage <= 0) : (state.currentSheet <= 0);
+      if (btnNextR) btnNextR.disabled = state.singleMode ? (state.currentPage >= pages.length - 1) : (state.currentSheet >= numSheets);
+
+      if (!articleEl) return;
+      articleEl.innerHTML = '';
+
+      indices.forEach(function (pIdx) {
+        var pg = pages[pIdx];
+        if (!pg) return;
+        var sep = document.createElement('div');
+        sep.className = 'elo-read-page-sep';
+        sep.textContent = 'Página ' + (pIdx + 1) + (pg.title ? ' — ' + pg.title : '');
+        articleEl.appendChild(sep);
+
+        var items = orderPageElementsNaturally(pg);
+        if (!items.length) {
+          var emptyNote = document.createElement('p');
+          emptyNote.textContent = 'Página visual / capa ilustrada.';
+          articleEl.appendChild(emptyNote);
+          return;
+        }
+
+        items.forEach(function (el) {
+          if (el.type === 'text') {
+            var tmp = document.createElement('div');
+            tmp.innerHTML = el.html || '';
+            var plain = (tmp.textContent || '').replace(/\s+/g, ' ').trim();
+            if (!plain) return;
+
+            var block = document.createElement('div');
+            block.className = 'elo-read-block';
+            var ff = (el.fontFamily || '').toLowerCase();
+            var fs = Number(el.fontSize || 18);
+            if (ff.indexOf('playfair') >= 0 && fs >= 22) {
+              block.classList.add('is-heading');
+            } else if (ff.indexOf('montserrat') >= 0 && fs <= 14 && plain.length <= 95) {
+              block.classList.add('is-kicker');
+            }
+            block.innerHTML = sanitizeReadableHtml(el.html || '');
+            if (el.linkType && el.linkTarget) {
+              block.style.cursor = 'pointer';
+              block.style.textDecoration = 'underline';
+              block.addEventListener('click', function () {
+                if (el.linkType === 'page') {
+                  var pn = parseInt(el.linkTarget, 10);
+                  if (!isNaN(pn)) { goToPage(pn - 1); readOverlayEl.querySelector('.elo-read-scroll').scrollTop = 0; }
+                } else if (el.linkType === 'url') {
+                  global.open(el.linkTarget, '_blank', 'noopener,noreferrer');
+                }
+              });
+            }
+            articleEl.appendChild(block);
+          } else if (el.type === 'image') {
+            var imgSrc = resolveAsset(el.assetId, el.src);
+            if (!imgSrc) return;
+            var fig = document.createElement('div');
+            fig.className = 'elo-read-figure';
+            var im = document.createElement('img');
+            im.src = imgSrc;
+            im.alt = el.caption || 'Imagem da matéria';
+            fig.appendChild(im);
+            articleEl.appendChild(fig);
+          } else if (el.type === 'button' && el.label && el.linkTarget) {
+            if (/SUMÁRIO/i.test(el.label)) return;
+            var bAct = document.createElement('button');
+            bAct.type = 'button';
+            bAct.className = 'elo-read-link-btn';
+            bAct.textContent = el.label;
+            bAct.addEventListener('click', function () {
+              if (el.linkType === 'page') {
+                var pn = parseInt(el.linkTarget, 10);
+                if (!isNaN(pn)) { goToPage(pn - 1); readOverlayEl.querySelector('.elo-read-scroll').scrollTop = 0; }
+              } else if (el.linkType === 'url') {
+                global.open(el.linkTarget, '_blank', 'noopener,noreferrer');
+              }
+            });
+            articleEl.appendChild(bAct);
+          }
+        });
+      });
+      var sc = readOverlayEl.querySelector('.elo-read-scroll');
+      if (sc) sc.scrollTop = 0;
+    }
+
+    function closeReadOverlay() {
+      stopSpeech();
+      if (readOverlayEl && readOverlayEl.parentNode) {
+        readOverlayEl.parentNode.removeChild(readOverlayEl);
+      }
+      readOverlayEl = null;
+      btnReadMode.classList.remove('active');
+    }
+
+    function openReadOverlay() {
+      if (readOverlayEl) {
+        closeReadOverlay();
+        return;
+      }
+      var ov = document.createElement('div');
+      ov.className = 'elo-read-overlay' + (readDarkTheme ? ' is-dark' : '');
+
+      var speakSupported = typeof global.speechSynthesis !== 'undefined' && typeof global.SpeechSynthesisUtterance !== 'undefined';
+      ov.innerHTML =
+        '<div class="elo-read-bar">' +
+          '<div class="elo-read-meta">Modo Leitura</div>' +
+          '<div class="elo-read-controls">' +
+            '<button type="button" class="elo-read-ctrl-btn elo-read-smaller" title="Diminuir fonte">A−</button>' +
+            '<span class="elo-read-size-lbl">' + readFontPx + ' px</span>' +
+            '<button type="button" class="elo-read-ctrl-btn elo-read-larger" title="Aumentar fonte">A+</button>' +
+            '<button type="button" class="elo-read-ctrl-btn elo-read-theme" title="Alternar claro/escuro">' + (readDarkTheme ? '☀️ Claro' : '🌙 Escuro') + '</button>' +
+            (speakSupported ? '<select class="elo-read-voice-sel" title="Escolher voz de leitura" style="display:none;"></select>' : '') +
+            (speakSupported ? '<button type="button" class="elo-read-ctrl-btn elo-read-speak-btn" title="Ouvir texto da página">🔊 Ouvir</button>' : '') +
+            '<button type="button" class="elo-read-ctrl-btn elo-read-close">✕ Voltar à Revista</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="elo-read-scroll"><div class="elo-read-article"></div></div>' +
+        '<div class="elo-read-footer">' +
+          '<button type="button" class="elo-read-nav-btn elo-read-prev">◀ Anterior</button>' +
+          '<span class="elo-read-footer-ind" style="font-size:14px;font-weight:700;"></span>' +
+          '<button type="button" class="elo-read-nav-btn elo-read-next">Próxima ▶</button>' +
+        '</div>';
+
+      ov.querySelector('.elo-read-smaller').addEventListener('click', function () {
+        readFontPx = clamp(readFontPx - 2, 18, 36);
+        try { if (global.localStorage) global.localStorage.setItem('elo_read_font_px', String(readFontPx)); } catch (e) {}
+        refreshReadOverlay();
+      });
+      ov.querySelector('.elo-read-larger').addEventListener('click', function () {
+        readFontPx = clamp(readFontPx + 2, 18, 36);
+        try { if (global.localStorage) global.localStorage.setItem('elo_read_font_px', String(readFontPx)); } catch (e) {}
+        refreshReadOverlay();
+      });
+      ov.querySelector('.elo-read-theme').addEventListener('click', function (ev) {
+        readDarkTheme = !readDarkTheme;
+        ev.currentTarget.textContent = readDarkTheme ? '☀️ Claro' : '🌙 Escuro';
+        try { if (global.localStorage) global.localStorage.setItem('elo_read_theme', readDarkTheme ? 'dark' : 'light'); } catch (e) {}
+        refreshReadOverlay();
+      });
+      var speakBtn = ov.querySelector('.elo-read-speak-btn');
+      var voiceSel = ov.querySelector('.elo-read-voice-sel');
+
+      function populateVoiceSelect() {
+        if (!voiceSel) return;
+        var voices = getRankedPtVoices();
+        if (!voices.length) {
+          voiceSel.style.display = 'none';
+          return;
+        }
+        voiceSel.style.display = '';
+        voiceSel.innerHTML = '';
+        var active = getActivePtVoice();
+        voices.forEach(function (v) {
+          var opt = document.createElement('option');
+          opt.value = v.voiceURI;
+          opt.textContent = v.name
+            .replace(/^Microsoft\s+/i, '')
+            .replace(/\s+Online\s+\(Natural\)/i, ' (Natural)')
+            .replace(/\s+-\s+Portuguese.*$/i, '');
+          if (active && active.voiceURI === v.voiceURI) opt.selected = true;
+          voiceSel.appendChild(opt);
+        });
+      }
+
+      if (speakSupported) {
+        populateVoiceSelect();
+        if (typeof global.speechSynthesis.onvoiceschanged !== 'undefined') {
+          global.speechSynthesis.addEventListener('voiceschanged', populateVoiceSelect);
+        }
+      }
+      if (voiceSel) {
+        voiceSel.addEventListener('change', function () {
+          preferredVoiceUri = voiceSel.value;
+          try { if (global.localStorage) global.localStorage.setItem('elo_read_voice_uri', preferredVoiceUri); } catch (e) {}
+          if (speakBtn && speakBtn.classList.contains('is-active')) {
+            stopSpeech();
+            speakBtn.click();
+          }
+        });
+      }
+
+      if (speakBtn) {
+        speakBtn.addEventListener('click', function () {
+          if (speakBtn.classList.contains('is-active')) {
+            stopSpeech();
+            return;
+          }
+          var articleEl = ov.querySelector('.elo-read-article');
+          var blockTexts = articleEl
+            ? Array.from(articleEl.querySelectorAll('.elo-read-block')).map(function (b) { return b.textContent.trim(); })
+            : [];
+          var chunks = splitSpeechChunks(blockTexts);
+          if (!chunks.length) return;
+
+          stopSpeech();
+          var myRun = speechRunId;
+          var voice = getActivePtVoice();
+          var idx = 0;
+
+          speakBtn.classList.add('is-active');
+          speakBtn.textContent = '⏹ Parar';
+
+          function speakNext() {
+            if (myRun !== speechRunId || idx >= chunks.length) {
+              if (myRun === speechRunId) stopSpeech();
+              return;
+            }
+            try {
+              var u = new global.SpeechSynthesisUtterance(chunks[idx++]);
+              if (voice) {
+                u.voice = voice;
+                u.lang = voice.lang || 'pt-BR';
+              } else {
+                u.lang = 'pt-BR';
+              }
+              u.rate = 0.98;
+              u.pitch = 1.0;
+              u.onend = speakNext;
+              u.onerror = function () { if (myRun === speechRunId) stopSpeech(); };
+              global.speechSynthesis.speak(u);
+            } catch (e) {
+              stopSpeech();
+            }
+          }
+          speakNext();
+        });
+      }
+      ov.querySelector('.elo-read-close').addEventListener('click', closeReadOverlay);
+      ov.querySelector('.elo-read-prev').addEventListener('click', function () { prev(); });
+      ov.querySelector('.elo-read-next').addEventListener('click', function () { next(); });
+
+      readOverlayEl = ov;
+      btnReadMode.classList.add('active');
+      root.appendChild(ov);
+      refreshReadOverlay();
+    }
+
+    btnReadMode.addEventListener('click', openReadOverlay);
+
     btnFull.addEventListener('click', function () {
       try {
         var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
@@ -2580,9 +3309,12 @@
       else if (ev.key === 'Home') goToPage(0);
       else if (ev.key === 'End') goToPage(pages.length - 1);
       else if (ev.key === 'Escape') {
-        var modal = root.querySelector('.elo-video-modal');
-        if (modal) modal.parentNode.removeChild(modal);
-        else if (typeof options.onClose === 'function') options.onClose();
+        if (readOverlayEl) closeReadOverlay();
+        else {
+          var modal = root.querySelector('.elo-video-modal');
+          if (modal) modal.parentNode.removeChild(modal);
+          else if (typeof options.onClose === 'function') options.onClose();
+        }
       }
     }
 
@@ -2619,6 +3351,7 @@
       next: next,
       prev: prev,
       destroy: function () {
+        closeReadOverlay();
         clearTimeout(resizeTimer);
         cleanupThumbObserver();
         stopAllMedia();
