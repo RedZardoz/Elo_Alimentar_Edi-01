@@ -1231,6 +1231,156 @@
   }
 }
 
+/* Formulário interativo de assinatura da revista */
+.elo-sub-form-wrap {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  font-family: 'Lato', 'Poppins', system-ui, sans-serif;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.elo-sub-form-wrap.is-compact {
+  background: #082418;
+  border: 2px solid #c88d2a;
+  border-radius: 16px;
+  padding: 18px;
+  margin: 16px 0;
+  height: auto;
+}
+
+.elo-sub-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.elo-sub-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+}
+
+.elo-sub-form-wrap.is-compact .elo-sub-grid {
+  grid-template-columns: 1fr;
+}
+
+.elo-sub-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.elo-sub-field-grow {
+  flex: 1 1 auto;
+}
+
+.elo-sub-field label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: #f5c469;
+}
+
+.elo-sub-field input,
+.elo-sub-field select {
+  width: 100%;
+  box-sizing: border-box;
+  height: 44px;
+  padding: 0 13px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(245, 196, 105, 0.42);
+  background: rgba(255, 255, 255, 0.96);
+  color: #16241d;
+  font-family: 'Lato', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.elo-sub-field input:focus,
+.elo-sub-field select:focus {
+  border-color: #f5c469;
+  box-shadow: 0 0 0 3px rgba(245, 196, 105, 0.25);
+}
+
+.elo-sub-row-bottom {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.elo-sub-form-wrap.is-compact .elo-sub-row-bottom {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.elo-sub-submit {
+  height: 44px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #d89b32 0%, #b87c1e 100%);
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  transition: transform 0.12s ease, filter 0.15s ease;
+  touch-action: manipulation;
+}
+
+.elo-sub-submit:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.elo-sub-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
+.elo-sub-status {
+  min-height: 22px;
+  font-size: 13.5px;
+  line-height: 1.38;
+  font-weight: 600;
+}
+
+.elo-sub-status.is-info {
+  color: #fde68a;
+}
+
+.elo-sub-status.is-ok {
+  color: #6ee7b7;
+}
+
+.elo-sub-status.is-error {
+  color: #fca5a5;
+}
+
+.elo-sub-status.is-warn {
+  color: #fde68a;
+}
+
+.elo-sub-mailto {
+  color: #ffffff;
+  text-decoration: underline;
+  font-weight: 700;
+}
+
   </style>
   <script>document.documentElement.className += " elo-js-active";</script>
 </head>
@@ -2109,7 +2259,157 @@
         return wrap;
       }
 
+      if (el.type === 'subscribe_form') {
+        wrap.appendChild(buildSubscribeFormNode(el, false));
+        return wrap;
+      }
+
       return wrap;
+    }
+
+    function buildSubscribeFormNode(el, compactMobile) {
+      var targetEmail = el.targetEmail || 'l.alfredo.fs@gmail.com';
+      var formWrap = document.createElement('div');
+      formWrap.className = 'elo-sub-form-wrap' + (compactMobile ? ' is-compact' : '');
+      formWrap.dataset.interactive = '1';
+
+      var stopEv = function (e) { e.stopPropagation(); };
+      formWrap.addEventListener('pointerdown', stopEv);
+      formWrap.addEventListener('mousedown', stopEv);
+      formWrap.addEventListener('touchstart', stopEv, { passive: true });
+      formWrap.addEventListener('click', stopEv);
+      formWrap.addEventListener('keydown', stopEv);
+
+      var form = document.createElement('form');
+      form.className = 'elo-sub-form';
+      form.noValidate = false;
+
+      form.innerHTML =
+        '<div class="elo-sub-grid">' +
+          '<div class="elo-sub-field">' +
+            '<label>Nome completo *</label>' +
+            '<input type="text" name="nome" required placeholder="Seu nome completo" autocomplete="name" />' +
+          '</div>' +
+          '<div class="elo-sub-field">' +
+            '<label>E-mail para recebimento *</label>' +
+            '<input type="email" name="email" required placeholder="voce@empresa.com.br" autocomplete="email" />' +
+          '</div>' +
+          '<div class="elo-sub-field">' +
+            '<label>Empresa / Moinho / Instituição</label>' +
+            '<input type="text" name="organizacao" placeholder="Ex.: Moinho, Universidade, Indústria" autocomplete="organization" />' +
+          '</div>' +
+          '<div class="elo-sub-field">' +
+            '<label>Cidade / Estado ou País</label>' +
+            '<input type="text" name="cidade" placeholder="Ex.: Cascavel - PR" />' +
+          '</div>' +
+        '</div>' +
+        '<div class="elo-sub-row-bottom">' +
+          '<div class="elo-sub-field elo-sub-field-grow">' +
+            '<label>Área de atuação</label>' +
+            '<select name="area">' +
+              '<option value="Moagem / Indústria de Alimentos">Moagem / Indústria de Alimentos</option>' +
+              '<option value="Pesquisa / Universidade / Ensino">Pesquisa / Universidade / Ensino</option>' +
+              '<option value="Agronegócio / Originação / Cooperativa">Agronegócio / Originação / Cooperativa</option>' +
+              '<option value="Fornecedor de Equipamentos / Tecnologia">Fornecedor de Equipamentos / Tecnologia</option>' +
+              '<option value="Panificação / Massas / Biscoitos">Panificação / Massas / Biscoitos</option>' +
+              '<option value="Outro">Outro</option>' +
+            '</select>' +
+          '</div>' +
+          '<button type="submit" class="elo-sub-submit">' +
+            escapeHtml(el.buttonLabel || 'QUERO RECEBER AS PRÓXIMAS EDIÇÕES →') +
+          '</button>' +
+        '</div>' +
+        '<div class="elo-sub-status" aria-live="polite"></div>';
+
+      var statusEl = form.querySelector('.elo-sub-status');
+      var submitBtn = form.querySelector('.elo-sub-submit');
+
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+
+        var nome = (form.elements.nome.value || '').trim();
+        var email = (form.elements.email.value || '').trim();
+        var org = (form.elements.organizacao.value || '').trim();
+        var cidade = (form.elements.cidade.value || '').trim();
+        var area = (form.elements.area.value || '').trim();
+
+        if (!nome || !email || email.indexOf('@') < 1) {
+          statusEl.className = 'elo-sub-status is-error';
+          statusEl.textContent = 'Por favor, preencha seu nome completo e um e-mail válido.';
+          return;
+        }
+
+        var subject = 'Nova inscrição — Revista Elo Alimentar';
+        var mailBody =
+          'Nova inscrição para receber automaticamente as edições da Revista Elo Alimentar:\n\n' +
+          'Nome: ' + nome + '\n' +
+          'E-mail: ' + email + '\n' +
+          'Empresa/Instituição: ' + (org || 'Não informado') + '\n' +
+          'Cidade/Estado: ' + (cidade || 'Não informado') + '\n' +
+          'Área de atuação: ' + area + '\n' +
+          'Origem: Revista Elo Alimentar — Edição Nº 01';
+
+        var mailtoHref =
+          'mailto:' + encodeURIComponent(targetEmail) +
+          '?subject=' + encodeURIComponent(subject) +
+          '&body=' + encodeURIComponent(mailBody);
+
+        submitBtn.disabled = true;
+        var origBtnText = submitBtn.textContent;
+        submitBtn.textContent = 'ENVIANDO INSCRIÇÃO...';
+        statusEl.className = 'elo-sub-status is-info';
+        statusEl.textContent = 'Registrando sua assinatura gratuita...';
+
+        var payload = {
+          _subject: subject,
+          _captcha: 'false',
+          _template: 'table',
+          Nome: nome,
+          Email: email,
+          Empresa_Instituicao: org || 'Não informado',
+          Cidade_Estado: cidade || 'Não informado',
+          Area_Atuacao: area,
+          Origem: 'Revista Elo Alimentar - Edição 01'
+        };
+
+        var showFallback = function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origBtnText;
+          statusEl.className = 'elo-sub-status is-warn';
+          statusEl.innerHTML =
+            'Envio automático indisponível offline. ' +
+            '<a class="elo-sub-mailto" href="' + escapeHtml(mailtoHref) + '">Clique aqui para concluir pelo seu e-mail ↗</a>';
+        };
+
+        if (typeof global.fetch !== 'function') {
+          showFallback();
+          return;
+        }
+
+        global.fetch('https://formsubmit.co/ajax/' + encodeURIComponent(targetEmail), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        })
+          .then(function (resp) {
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            return resp.json();
+          })
+          .then(function () {
+            submitBtn.disabled = false;
+            submitBtn.textContent = '✓ INSCRIÇÃO REALIZADA';
+            statusEl.className = 'elo-sub-status is-ok';
+            statusEl.textContent = 'Obrigado, ' + nome + '! Sua inscrição foi enviada e você receberá as próximas edições da Elo Alimentar no e-mail ' + email + '.';
+            form.reset();
+          })
+          .catch(function () {
+            showFallback();
+          });
+      });
+
+      formWrap.appendChild(form);
+      return formWrap;
     }
 
     function renderPosterCard(vbox, el, watchUrl, onPlay, fallbackThumb) {
@@ -2996,6 +3296,8 @@
             im.alt = el.caption || 'Imagem da matéria';
             fig.appendChild(im);
             articleEl.appendChild(fig);
+          } else if (el.type === 'subscribe_form') {
+            articleEl.appendChild(buildSubscribeFormNode(el, true));
           } else if (el.type === 'button' && el.label && el.linkTarget) {
             if (/SUMÁRIO/i.test(el.label)) return;
             var bAct = document.createElement('button');
@@ -3304,6 +3606,10 @@
     }, { passive: true });
 
     function onKeyDown(ev) {
+      var tag = ev.target && ev.target.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (ev.target && ev.target.isContentEditable)) {
+        return;
+      }
       if (ev.key === 'ArrowRight' || ev.key === 'PageDown') next();
       else if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') prev();
       else if (ev.key === 'Home') goToPage(0);
