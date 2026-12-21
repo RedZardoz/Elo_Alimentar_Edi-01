@@ -33,7 +33,23 @@
   <style>
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #171514; color: #f4f1ea; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     html.elo-js-active, html.elo-js-active body { overflow: hidden; height: 100%; height: 100dvh; }
-    #elo-flipbook-mount { width: 100%; height: 100%; }
+    html.elo-js-active .elo-static-fallback { display: none !important; }
+    #elo-flipbook-mount { width: 100%; min-height: 100%; }
+    html.elo-js-active #elo-flipbook-mount { height: 100%; }
+    .elo-static-fallback { min-height: 100vh; padding: 20px 16px 40px; box-sizing: border-box; background: radial-gradient(circle at top, #27221d, #171514); }
+    .elo-sf-card { max-width: 680px; margin: 0 auto; background: #221f1c; border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 20px; box-shadow: 0 18px 40px rgba(0,0,0,0.45); }
+    .elo-sf-badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(212,163,68,0.18); color: #f0c975; font-size: 12px; font-weight: 600; margin-bottom: 10px; }
+    .elo-sf-card h1 { margin: 0 0 10px; font-size: 22px; line-height: 1.25; color: #ffffff; }
+    .elo-sf-desc { margin: 0 0 14px; font-size: 14px; line-height: 1.5; color: #ddd6cb; }
+    .elo-sf-tips { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 12px 14px; margin-bottom: 18px; font-size: 13px; line-height: 1.5; color: #e9e4dc; }
+    .elo-sf-tips ul { margin: 6px 0 0; padding-left: 18px; }
+    .elo-sf-tips li { margin: 4px 0; }
+    .elo-sf-cover { text-align: center; margin: 0 0 18px; }
+    .elo-sf-cover img { max-width: 100%; max-height: 360px; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+    .elo-sf-toc h2 { margin: 0 0 10px; font-size: 15px; color: #f0c975; }
+    .elo-sf-toc ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; }
+    .elo-sf-toc li { display: flex; gap: 8px; align-items: baseline; padding: 6px 8px; background: rgba(255,255,255,0.04); border-radius: 6px; font-size: 12.5px; color: #e5dfd5; }
+    .elo-sf-num { color: #d4a344; font-weight: 700; flex-shrink: 0; }
     .elo-web-loader { display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:14px;color:#f5c469;font-size:15px;text-align:center;padding:24px;box-sizing:border-box; }
     .elo-web-spinner { width:40px;height:40px;border:3px solid rgba(245,196,105,0.22);border-top-color:#f5c469;border-radius:50%;animation:eloSpin 0.85s linear infinite; }
     @keyframes eloSpin { to { transform: rotate(360deg); } }
@@ -3713,7 +3729,7 @@
             window.EloFlipReader.mount(mountEl, proj);
           }
         })
-        .catch(function () {
+        .catch(function (err) {
           mountEl.innerHTML = '<div style="max-width:520px;margin:60px auto;padding:22px;background:#221f1c;border-radius:14px;color:#f4f1ea;font-family:sans-serif;line-height:1.5;">' +
             '<h2 style="margin:0 0 8px;color:#f5c469;">Não foi possível carregar os dados da revista</h2>' +
             '<p style="margin:0;font-size:14px;">Este pacote foi preparado para publicação web (<code>https://...</code>). Para ler offline direto do computador sem servidor, use o arquivo único <code>.html</code>.</p>' +
